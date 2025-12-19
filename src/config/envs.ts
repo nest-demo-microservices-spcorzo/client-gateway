@@ -3,6 +3,8 @@ import * as joi from 'joi';
 
 interface EnvConfig {
   PORT: number;
+  PRODUCTS_MICROSERVICE_HOST: string;
+  PRODUCTS_MICROSERVICE_PORT: number;
 }
 
 export const envsSchema = joi
@@ -21,4 +23,6 @@ const envVars: EnvConfig = value;
 
 export const envConfig: EnvConfig = {
   PORT: envVars.PORT,
+  PRODUCTS_MICROSERVICE_HOST: envVars.PRODUCTS_MICROSERVICE_HOST,
+  PRODUCTS_MICROSERVICE_PORT: envVars.PRODUCTS_MICROSERVICE_PORT,
 };
