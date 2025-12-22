@@ -28,7 +28,6 @@ export class CustomExceptionFilter implements ExceptionFilter {
       return response.status(status).json(errorObj);
     }
 
-
     response.status(500).json({
       status: 500,
       message: 'Internal server error',

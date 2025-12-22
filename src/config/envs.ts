@@ -23,7 +23,7 @@ if (error) {
 
 const envVars: EnvConfig = value;
 
-export const envConfig: EnvConfig = {
+export const  envConfig: EnvConfig = {
   PORT: envVars.PORT,
   PRODUCTS_MICROSERVICE_HOST: envVars.PRODUCTS_MICROSERVICE_HOST,
   PRODUCTS_MICROSERVICE_PORT: envVars.PRODUCTS_MICROSERVICE_PORT,
