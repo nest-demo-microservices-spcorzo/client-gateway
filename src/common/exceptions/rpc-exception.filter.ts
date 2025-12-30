@@ -8,7 +8,7 @@ export class CustomExceptionFilter implements ExceptionFilter {
     const ctx = host.switchToHttp();
     const response = ctx.getResponse<Response>();
     const rpcError = exception.getError();
-
+    console.log('rpcError', rpcError);
     if (
       typeof rpcError === 'object' &&
       rpcError !== null &&
@@ -30,7 +30,7 @@ export class CustomExceptionFilter implements ExceptionFilter {
 
     response.status(500).json({
       status: 500,
-      message: 'Internal server error',
+      message: rpcError,
     });
   }
 }

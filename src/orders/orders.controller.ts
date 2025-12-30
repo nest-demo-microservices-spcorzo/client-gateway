@@ -12,23 +12,21 @@ import {
 import { ClientProxy, RpcException } from '@nestjs/microservices';
 import { catchError } from 'rxjs';
 import { PaginateResultsDto } from 'src/common/dto/paginate-results.dto';
-import { ORDER_SERVICE } from 'src/config';
+import { NATS_SERVICE } from 'src/config';
 import { CreateOrderDto, UpdateOrderStatusDto } from './dto';
 
 @Controller('orders')
 export class OrdersController {
-  constructor(
-    @Inject(ORDER_SERVICE) private readonly ordersClient: ClientProxy,
-  ) {}
+  constructor(@Inject(NATS_SERVICE) private readonly client: ClientProxy) {}
 
   @Get()
   findAll(@Query() paginateResultsDto: PaginateResultsDto) {
-    return this.ordersClient.send('findAllOrders', paginateResultsDto);
+    return this.client.send('findAllOrders', paginateResultsDto);
   }
 
   @Get(':id')
   findOne(@Param('id', ParseUUIDPipe) id: string) {
-    return this.ordersClient.send('findOneOrder', { id }).pipe(
+    return this.client.send('findOneOrder', { id }).pipe(
       catchError((error: RpcException) => {
         throw new RpcException(error);
       }),
@@ -37,7 +35,7 @@ export class OrdersController {
 
   @Post()
   create(@Body() createOrderDto: CreateOrderDto) {
-    return this.ordersClient.send('createOrder', createOrderDto).pipe(
+    return this.client.send('createOrder', createOrderDto).pipe(
       catchError((error: RpcException) => {
         throw new RpcException(error);
       }),
@@ -49,7 +47,7 @@ export class OrdersController {
     @Param('id', ParseUUIDPipe) id: string,
     @Body() updateOrderStatusDto: UpdateOrderStatusDto,
   ) {
-    return this.ordersClient
+    return this.client
       .send('changeOrderStatus', { id, ...updateOrderStatusDto })
       .pipe(
         catchError((error: RpcException) => {
