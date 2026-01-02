@@ -10,7 +10,7 @@ import {
   Query,
 } from '@nestjs/common';
 import { ClientProxy, RpcException } from '@nestjs/microservices';
-import { catchError } from 'rxjs';
+import { catchError, firstValueFrom } from 'rxjs';
 import { PaginateResultsDto } from 'src/common/dto/paginate-results.dto';
 import { NATS_SERVICE } from 'src/config';
 import { CreateOrderDto, UpdateOrderStatusDto } from './dto';
@@ -20,8 +20,16 @@ export class OrdersController {
   constructor(@Inject(NATS_SERVICE) private readonly client: ClientProxy) {}
 
   @Get()
-  findAll(@Query() paginateResultsDto: PaginateResultsDto) {
-    return this.client.send('findAllOrders', paginateResultsDto);
+  async findAll(@Query() paginateResultsDto: PaginateResultsDto) {
+    try {
+      const orders = await firstValueFrom(
+        this.client.send('findAllOrders', paginateResultsDto),
+      );
+      return orders;
+    } catch (error) {
+      console.log('ERROR IN CONTROLLER:', error);
+      throw new RpcException(error);
+    }
   }
 
   @Get(':id')
